@@ -12,9 +12,14 @@ module com.jwebmp.plugins.fontawesome5pro {
 
     exports com.jwebmp.plugins.fontawesome5pro;
 
-    provides com.jwebmp.core.services.IPageConfigurator with FontAwesome5ProPageConfigurator;
-    provides IGuiceScanModuleInclusions with FontAwesome5ProModuleInclusion;
-    provides NpmrcConfigurator with FontAwesomeNpmrcConfigurator;
-    
-    opens com.jwebmp.plugins.fontawesome5pro to com.google.guice, com.jwebmp.core;
+    provides com.jwebmp.core.services.IPageConfigurator with
+            FontAwesome5ProPageConfigurator;
+    provides IGuiceScanModuleInclusions with
+            FontAwesome5ProModuleInclusion;
+    provides NpmrcConfigurator with
+            FontAwesomeNpmrcConfigurator;
+
+    opens com.jwebmp.plugins.fontawesome5pro to
+            com.google.guice,
+            com.jwebmp.core;
 }

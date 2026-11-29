@@ -42,9 +42,10 @@ import java.util.Set;
  *       Only the corresponding {@code @fortawesome/pro-*-svg-icons} npm packages are added.</li>
  * </ul>
  */
-@PluginInformation(pluginName = "Font Awesome Pro",
-        pluginDescription = "Font Awesome Pro icon families for JWebMP. " +
-                "Supports Kit-based cloud delivery or selective npm package installation per icon family.",
+@PluginInformation(
+        pluginName = "Font Awesome Pro",
+        pluginDescription = "Font Awesome Pro icon families for JWebMP. "
+                + "Supports Kit-based cloud delivery or selective npm package installation per icon family.",
         pluginUniqueName = "jwebmp-fontawesome-pro",
         pluginVersion = "7.3.1",
         pluginCategories = "fonts, icons, ui, framework",
@@ -54,9 +55,7 @@ import java.util.Set;
         pluginGitUrl = "https://github.com/GedMarc/JWebMP-FontAwesome5Pro",
         pluginOriginalHomepage = "https://fontawesome.com",
         pluginDownloadUrl = "https://github.com/GedMarc/JWebMP-FontAwesome5Pro")
-
-public class FontAwesome5ProPageConfigurator implements IPageConfigurator<FontAwesome5ProPageConfigurator>
-{
+public class FontAwesome5ProPageConfigurator implements IPageConfigurator<FontAwesome5ProPageConfigurator> {
     private static final String FA_VERSION = "^7.3.1";
 
     /**
@@ -65,42 +64,79 @@ public class FontAwesome5ProPageConfigurator implements IPageConfigurator<FontAw
      */
     private static final Map<IconFamily, String[]> FAMILY_PACKAGES = new EnumMap<>(IconFamily.class);
 
-    static
-    {
+    static {
         // ── Pro Classic (overrides free solid/regular with pro versions) ──
-        FAMILY_PACKAGES.put(IconFamily.Classic,        new String[]{"@fortawesome/pro-solid-svg-icons",               "fontawesome-pro-solid"});
+        FAMILY_PACKAGES.put(
+                IconFamily.Classic, new String[] {"@fortawesome/pro-solid-svg-icons", "fontawesome-pro-solid"});
 
         // ── Pro Duotone ──
-        FAMILY_PACKAGES.put(IconFamily.Duotone,        new String[]{"@fortawesome/pro-duotone-svg-icons",             "fontawesome-pro-duotone"});
+        FAMILY_PACKAGES.put(
+                IconFamily.Duotone, new String[] {"@fortawesome/pro-duotone-svg-icons", "fontawesome-pro-duotone"});
 
         // ── Sharp ──
-        FAMILY_PACKAGES.put(IconFamily.Sharp,          new String[]{"@fortawesome/sharp-solid-svg-icons",             "fontawesome-sharp-solid"});
+        FAMILY_PACKAGES.put(
+                IconFamily.Sharp, new String[] {"@fortawesome/sharp-solid-svg-icons", "fontawesome-sharp-solid"});
 
         // ── Sharp Duotone ──
-        FAMILY_PACKAGES.put(IconFamily.Sharp_Duotone,  new String[]{"@fortawesome/sharp-duotone-solid-svg-icons",     "fontawesome-sharp-duotone-solid"});
+        FAMILY_PACKAGES.put(
+                IconFamily.Sharp_Duotone,
+                new String[] {"@fortawesome/sharp-duotone-solid-svg-icons", "fontawesome-sharp-duotone-solid"});
 
         // ── Pro+ Styles ──
-        FAMILY_PACKAGES.put(IconFamily.Chisel,         new String[]{"@fortawesome/chisel-regular-svg-icons",          "fontawesome-chisel-regular"});
-        FAMILY_PACKAGES.put(IconFamily.Etch,           new String[]{"@fortawesome/etch-solid-svg-icons",              "fontawesome-etch-solid"});
-        FAMILY_PACKAGES.put(IconFamily.Graphite,       new String[]{"@fortawesome/graphite-thin-svg-icons",           "fontawesome-graphite-thin"});
-        FAMILY_PACKAGES.put(IconFamily.Jelly,          new String[]{"@fortawesome/jelly-regular-svg-icons",           "fontawesome-jelly-regular"});
-        FAMILY_PACKAGES.put(IconFamily.Jelly_Duo,      new String[]{"@fortawesome/jelly-duo-regular-svg-icons",       "fontawesome-jelly-duo-regular"});
-        FAMILY_PACKAGES.put(IconFamily.Jelly_Fill,     new String[]{"@fortawesome/jelly-fill-regular-svg-icons",      "fontawesome-jelly-fill-regular"});
-        FAMILY_PACKAGES.put(IconFamily.Notdog,         new String[]{"@fortawesome/notdog-solid-svg-icons",            "fontawesome-notdog-solid"});
-        FAMILY_PACKAGES.put(IconFamily.Notdog_Duo,     new String[]{"@fortawesome/notdog-duo-solid-svg-icons",        "fontawesome-notdog-duo-solid"});
-        FAMILY_PACKAGES.put(IconFamily.Slab,           new String[]{"@fortawesome/slab-regular-svg-icons",            "fontawesome-slab-regular"});
-        FAMILY_PACKAGES.put(IconFamily.Slab_Press,     new String[]{"@fortawesome/slab-press-regular-svg-icons",      "fontawesome-slab-press-regular"});
-        FAMILY_PACKAGES.put(IconFamily.Thumbprint,     new String[]{"@fortawesome/thumbprint-light-svg-icons",        "fontawesome-thumbprint-light"});
-        FAMILY_PACKAGES.put(IconFamily.Utility,        new String[]{"@fortawesome/utility-semibold-svg-icons",        "fontawesome-utility-semibold"});
-        FAMILY_PACKAGES.put(IconFamily.Utility_Duo,    new String[]{"@fortawesome/utility-duo-semibold-svg-icons",    "fontawesome-utility-duo-semibold"});
-        FAMILY_PACKAGES.put(IconFamily.Utility_Fill,   new String[]{"@fortawesome/utility-fill-semibold-svg-icons",   "fontawesome-utility-fill-semibold"});
-        FAMILY_PACKAGES.put(IconFamily.Whiteboard,     new String[]{"@fortawesome/whiteboard-semibold-svg-icons",     "fontawesome-whiteboard-semibold"});
+        FAMILY_PACKAGES.put(
+                IconFamily.Chisel,
+                new String[] {"@fortawesome/chisel-regular-svg-icons", "fontawesome-chisel-regular"});
+        FAMILY_PACKAGES.put(
+                IconFamily.Etch, new String[] {"@fortawesome/etch-solid-svg-icons", "fontawesome-etch-solid"});
+        FAMILY_PACKAGES.put(
+                IconFamily.Graphite,
+                new String[] {"@fortawesome/graphite-thin-svg-icons", "fontawesome-graphite-thin"});
+        FAMILY_PACKAGES.put(
+                IconFamily.Jelly, new String[] {"@fortawesome/jelly-regular-svg-icons", "fontawesome-jelly-regular"});
+        FAMILY_PACKAGES.put(
+                IconFamily.Jelly_Duo,
+                new String[] {"@fortawesome/jelly-duo-regular-svg-icons", "fontawesome-jelly-duo-regular"});
+        FAMILY_PACKAGES.put(
+                IconFamily.Jelly_Fill,
+                new String[] {"@fortawesome/jelly-fill-regular-svg-icons", "fontawesome-jelly-fill-regular"});
+        FAMILY_PACKAGES.put(
+                IconFamily.Notdog, new String[] {"@fortawesome/notdog-solid-svg-icons", "fontawesome-notdog-solid"});
+        FAMILY_PACKAGES.put(
+                IconFamily.Notdog_Duo,
+                new String[] {"@fortawesome/notdog-duo-solid-svg-icons", "fontawesome-notdog-duo-solid"});
+        FAMILY_PACKAGES.put(
+                IconFamily.Slab, new String[] {"@fortawesome/slab-regular-svg-icons", "fontawesome-slab-regular"});
+        FAMILY_PACKAGES.put(
+                IconFamily.Slab_Press,
+                new String[] {"@fortawesome/slab-press-regular-svg-icons", "fontawesome-slab-press-regular"});
+        FAMILY_PACKAGES.put(
+                IconFamily.Thumbprint,
+                new String[] {"@fortawesome/thumbprint-light-svg-icons", "fontawesome-thumbprint-light"});
+        FAMILY_PACKAGES.put(
+                IconFamily.Utility,
+                new String[] {"@fortawesome/utility-semibold-svg-icons", "fontawesome-utility-semibold"});
+        FAMILY_PACKAGES.put(
+                IconFamily.Utility_Duo,
+                new String[] {"@fortawesome/utility-duo-semibold-svg-icons", "fontawesome-utility-duo-semibold"});
+        FAMILY_PACKAGES.put(
+                IconFamily.Utility_Fill,
+                new String[] {"@fortawesome/utility-fill-semibold-svg-icons", "fontawesome-utility-fill-semibold"});
+        FAMILY_PACKAGES.put(
+                IconFamily.Whiteboard,
+                new String[] {"@fortawesome/whiteboard-semibold-svg-icons", "fontawesome-whiteboard-semibold"});
 
-        FAMILY_PACKAGES.put(IconFamily.Vellum, new String[]{"@fortawesome/vellum-solid-svg-icons", "fontawesome-vellum-solid"});
-        FAMILY_PACKAGES.put(IconFamily.Mosaic, new String[]{"@fortawesome/mosaic-solid-svg-icons", "fontawesome-mosaic-solid"});
-        FAMILY_PACKAGES.put(IconFamily.Pixel, new String[]{"@fortawesome/pixel-regular-svg-icons", "fontawesome-pixel-regular"});
-        FAMILY_PACKAGES.put(IconFamily.Slab_Duo, new String[]{"@fortawesome/slab-duo-regular-svg-icons", "fontawesome-slab-duo-regular"});
-        FAMILY_PACKAGES.put(IconFamily.Slab_Press_Duo, new String[]{"@fortawesome/slab-press-duo-regular-svg-icons", "fontawesome-slab-press-duo-regular"});
+        FAMILY_PACKAGES.put(
+                IconFamily.Vellum, new String[] {"@fortawesome/vellum-solid-svg-icons", "fontawesome-vellum-solid"});
+        FAMILY_PACKAGES.put(
+                IconFamily.Mosaic, new String[] {"@fortawesome/mosaic-solid-svg-icons", "fontawesome-mosaic-solid"});
+        FAMILY_PACKAGES.put(
+                IconFamily.Pixel, new String[] {"@fortawesome/pixel-regular-svg-icons", "fontawesome-pixel-regular"});
+        FAMILY_PACKAGES.put(
+                IconFamily.Slab_Duo,
+                new String[] {"@fortawesome/slab-duo-regular-svg-icons", "fontawesome-slab-duo-regular"});
+        FAMILY_PACKAGES.put(
+                IconFamily.Slab_Press_Duo,
+                new String[] {"@fortawesome/slab-press-duo-regular-svg-icons", "fontawesome-slab-press-duo-regular"});
 
         // Kit and Kit_Custom don't have npm packages — they're cloud-delivered via Kit script
     }
@@ -125,21 +161,18 @@ public class FontAwesome5ProPageConfigurator implements IPageConfigurator<FontAw
      */
     private static boolean enableAllProVariants = false;
 
-    public FontAwesome5ProPageConfigurator()
-    {
-        //Nothing Needed
+    public FontAwesome5ProPageConfigurator() {
+        // Nothing Needed
     }
 
     // ── Configuration ────────────────────────────────────────
 
     @Override
-    public IPage<?> configure(IPage<?> page)
-    {
-        if (!Strings.isNullOrEmpty(kitCode))
-        {
+    public IPage<?> configure(IPage<?> page) {
+        if (!Strings.isNullOrEmpty(kitCode)) {
             page.getHead()
-                .add(new Script<>("https://kit.fontawesome.com/" + kitCode + ".js")
-                        .addAttribute("crossorigin", "anonymous"));
+                    .add(new Script<>("https://kit.fontawesome.com/" + kitCode + ".js")
+                            .addAttribute("crossorigin", "anonymous"));
         }
         return page;
     }
@@ -149,37 +182,30 @@ public class FontAwesome5ProPageConfigurator implements IPageConfigurator<FontAw
      * Skipped entirely when Kit mode is active.
      */
     @Override
-    public IPage<?> configureAngular(IPage<?> page)
-    {
-        if (!Strings.isNullOrEmpty(kitCode))
-        {
+    public IPage<?> configureAngular(IPage<?> page) {
+        if (!Strings.isNullOrEmpty(kitCode)) {
             return page;
         }
 
-        if (enableAllProVariants)
-        {
+        if (enableAllProVariants) {
             // Pro Classic — all four weight variants
-            addDependency(page, "@fortawesome/pro-solid-svg-icons",    "fontawesome-pro-solid",    true);
-            addDependency(page, "@fortawesome/pro-regular-svg-icons",  "fontawesome-pro-regular",  false);
-            addDependency(page, "@fortawesome/pro-light-svg-icons",    "fontawesome-pro-light",    false);
-            addDependency(page, "@fortawesome/pro-thin-svg-icons",     "fontawesome-pro-thin",     false);
+            addDependency(page, "@fortawesome/pro-solid-svg-icons", "fontawesome-pro-solid", true);
+            addDependency(page, "@fortawesome/pro-regular-svg-icons", "fontawesome-pro-regular", false);
+            addDependency(page, "@fortawesome/pro-light-svg-icons", "fontawesome-pro-light", false);
+            addDependency(page, "@fortawesome/pro-thin-svg-icons", "fontawesome-pro-thin", false);
             // Pro Duotone
-            addDependency(page, "@fortawesome/pro-duotone-svg-icons",  "fontawesome-pro-duotone",  false);
+            addDependency(page, "@fortawesome/pro-duotone-svg-icons", "fontawesome-pro-duotone", false);
             // Sharp — all four weight variants
-            addDependency(page, "@fortawesome/sharp-solid-svg-icons",          "fontawesome-sharp-solid",          false);
-            addDependency(page, "@fortawesome/sharp-regular-svg-icons",        "fontawesome-sharp-regular",        false);
-            addDependency(page, "@fortawesome/sharp-light-svg-icons",          "fontawesome-sharp-light",          false);
-            addDependency(page, "@fortawesome/sharp-thin-svg-icons",           "fontawesome-sharp-thin",           false);
+            addDependency(page, "@fortawesome/sharp-solid-svg-icons", "fontawesome-sharp-solid", false);
+            addDependency(page, "@fortawesome/sharp-regular-svg-icons", "fontawesome-sharp-regular", false);
+            addDependency(page, "@fortawesome/sharp-light-svg-icons", "fontawesome-sharp-light", false);
+            addDependency(page, "@fortawesome/sharp-thin-svg-icons", "fontawesome-sharp-thin", false);
             // Sharp Duotone
-            addDependency(page, "@fortawesome/sharp-duotone-solid-svg-icons",  "fontawesome-sharp-duotone-solid",  false);
-        }
-        else
-        {
-            for (IconFamily family : enabledFamilies)
-            {
+            addDependency(page, "@fortawesome/sharp-duotone-solid-svg-icons", "fontawesome-sharp-duotone-solid", false);
+        } else {
+            for (IconFamily family : enabledFamilies) {
                 String[] pkg = FAMILY_PACKAGES.get(family);
-                if (pkg != null)
-                {
+                if (pkg != null) {
                     addDependency(page, pkg[0], pkg[1], family == IconFamily.Classic);
                 }
             }
@@ -188,23 +214,19 @@ public class FontAwesome5ProPageConfigurator implements IPageConfigurator<FontAw
         return page;
     }
 
-    private void addDependency(IPage<?> page, String packageName, String alias, boolean overrides)
-    {
-        page.getBody().addConfiguration(
-                AnnotationUtils.getTsDependency(packageName, FA_VERSION, alias, overrides));
+    private void addDependency(IPage<?> page, String packageName, String alias, boolean overrides) {
+        page.getBody().addConfiguration(AnnotationUtils.getTsDependency(packageName, FA_VERSION, alias, overrides));
     }
 
     // ── Lifecycle ────────────────────────────────────────────
 
     @Override
-    public boolean enabled()
-    {
+    public boolean enabled() {
         return true;
     }
 
     @Override
-    public Integer sortOrder()
-    {
+    public Integer sortOrder() {
         return 50;
     }
 
@@ -216,8 +238,7 @@ public class FontAwesome5ProPageConfigurator implements IPageConfigurator<FontAw
      *
      * @param family the icon family to enable
      */
-    public static void enableFamily(IconFamily family)
-    {
+    public static void enableFamily(IconFamily family) {
         enabledFamilies.add(family);
     }
 
@@ -226,31 +247,27 @@ public class FontAwesome5ProPageConfigurator implements IPageConfigurator<FontAw
      *
      * @param family the icon family to disable
      */
-    public static void disableFamily(IconFamily family)
-    {
+    public static void disableFamily(IconFamily family) {
         enabledFamilies.remove(family);
     }
 
     /**
      * Returns whether the given icon family is enabled.
      */
-    public static boolean isFamilyEnabled(IconFamily family)
-    {
+    public static boolean isFamilyEnabled(IconFamily family) {
         return enabledFamilies.contains(family);
     }
 
     /**
      * Returns the set of currently enabled icon families.
      */
-    public static Set<IconFamily> getEnabledFamilies()
-    {
+    public static Set<IconFamily> getEnabledFamilies() {
         return EnumSet.copyOf(enabledFamilies);
     }
 
     // ── Kit code ─────────────────────────────────────────────
 
-    public static String getKitCode()
-    {
+    public static String getKitCode() {
         return kitCode;
     }
 
@@ -262,8 +279,7 @@ public class FontAwesome5ProPageConfigurator implements IPageConfigurator<FontAw
      *
      * @param kitCode the kit identifier, e.g. "cf4534f35c"
      */
-    public static void setKitCode(String kitCode)
-    {
+    public static void setKitCode(String kitCode) {
         FontAwesome5ProPageConfigurator.kitCode = kitCode;
         // Also set on the free configurator so it skips its npm packages too
         FontAwesome5PageConfigurator.setKitCode(kitCode);
@@ -271,20 +287,17 @@ public class FontAwesome5ProPageConfigurator implements IPageConfigurator<FontAw
 
     // ── Pro key ──────────────────────────────────────────────
 
-    public static String getProKey()
-    {
+    public static String getProKey() {
         return proKey;
     }
 
-    public static void setProKey(String proKey)
-    {
+    public static void setProKey(String proKey) {
         FontAwesome5ProPageConfigurator.proKey = proKey;
     }
 
     // ── Convenience ──────────────────────────────────────────
 
-    public static boolean isEnableAllProVariants()
-    {
+    public static boolean isEnableAllProVariants() {
         return enableAllProVariants;
     }
 
@@ -292,8 +305,7 @@ public class FontAwesome5ProPageConfigurator implements IPageConfigurator<FontAw
      * When set to true, all five Pro variant packages (solid, regular, light, thin, duotone)
      * are added regardless of individual family flags. Has no effect when Kit mode is active.
      */
-    public static void setEnableAllProVariants(boolean enableAll)
-    {
+    public static void setEnableAllProVariants(boolean enableAll) {
         FontAwesome5ProPageConfigurator.enableAllProVariants = enableAll;
     }
 }

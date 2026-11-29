@@ -16,58 +16,45 @@ import java.util.concurrent.TimeUnit;
 
 import static com.jwebmp.core.base.angular.client.services.interfaces.AnnotationUtils.*;
 
-
 @NgComponent(value = "fontawesome-kitchen-sink")
 public class FontAwesomeKitchenSink extends DivSimple<FontAwesomeKitchenSink>
-        implements INgComponent<FontAwesomeKitchenSink>
-{
+        implements INgComponent<FontAwesomeKitchenSink> {
     @Override
-    protected void init()
-    {
+    protected void init() {
         add(FontAwesome.icon(FontAwesomeIcons.star));
         add(FontAwesome.icon(FontAwesomeIcons.star, FontAwesomeStyles.Duotone));
         add(FontAwesome.icon(FontAwesomeIcons.star, FontAwesomeSizes.Lg));
-        add(FontAwesome.icon(FontAwesomeIcons.star, FontAwesomeSizes.$5x)
-                       .spin());
+        add(FontAwesome.icon(FontAwesomeIcons.star, FontAwesomeSizes.$5x).spin());
         add(FontAwesome.icon(FontAwesomeIcons.star, FontAwesomeSizes.$4x, FontAwesomeStyles.Filled)
-                       .pullRight());
+                .pullRight());
         add(FontAwesome.icon(FontAwesomeIcons.star, FontAwesomeSizes.$3x, FontAwesomeStyles.Classic)
-                       .border());
+                .border());
         add(FontAwesome.icon(FontAwesomeIcons.coffee, FontAwesomeSizes.$2x, FontAwesomeStyles.Duotone)
-                       .fixedWidth());
-
+                .fixedWidth());
 
         add(new FontAwesomeLayers<>()
                 .addIcon(FontAwesome.icon(FontAwesomeBrandIcons.twitch, FontAwesomeStyles.Brand))
-                .addText(new FontAwesomeLayerText<>().setText("Yo")
-                                                   .transform(FontAwesomeTransforms.Shrink_4))
-        );
+                .addText(new FontAwesomeLayerText<>().setText("Yo").transform(FontAwesomeTransforms.Shrink_4)));
 
         add(new FontAwesomeLayers<>()
                 .fixedWidth()
                 .setSize(FontAwesomeSizes.Lg)
                 .addIcon(FontAwesome.icon(FontAwesomeBrandIcons.twitch, FontAwesomeStyles.Brand))
-                .addCounter(new FontAwesomeLayerCounter<>().setText("99+")
-                )
-        );
-
+                .addCounter(new FontAwesomeLayerCounter<>().setText("99+")));
 
         super.init();
     }
 
     @Test
-    public void testAppSearch() throws IOException, InterruptedException
-    {
-        GuiceContext.instance()
-                    .inject();
+    public void testAppSearch() throws IOException, InterruptedException {
+        GuiceContext.instance().inject();
 
         FontAwesome5ProPageConfigurator.setProKey("149597AD-E9FB-4ECC-84B7-75CBE795841F");
-        for (INgApp<?> app : TypeScriptCompiler.getAllApps())
-        {
+        for (INgApp<?> app : TypeScriptCompiler.getAllApps()) {
             TypeScriptCompiler compiler = new TypeScriptCompiler(app);
 
-            System.out.println("Generating @NgApp (" + getTsFilename(app.getClass()) + ") " +
-                    "in folder " + IComponent.getClassDirectory(app.getClass()));
+            System.out.println("Generating @NgApp (" + getTsFilename(app.getClass()) + ") " + "in folder "
+                    + IComponent.getClassDirectory(app.getClass()));
             System.out.println("================");
             //	compiler.renderAppTS(app);
             System.out.println("================");

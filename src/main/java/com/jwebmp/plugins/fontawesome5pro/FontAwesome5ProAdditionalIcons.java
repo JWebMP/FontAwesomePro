@@ -7,8 +7,7 @@ package com.jwebmp.plugins.fontawesome5pro;
  * enum's constants, ordinals or binary field references. The field type is
  * FontAwesomeClassicIcons, so they are not in FontAwesome5ProIcons.values().
  */
-public interface FontAwesome5ProAdditionalIcons
-{
+public interface FontAwesome5ProAdditionalIcons {
     FontAwesomeClassicIcons aeropress = FontAwesomeClassicIcons.aeropress;
     FontAwesomeClassicIcons airplay_audio = FontAwesomeClassicIcons.airplay_audio;
     FontAwesomeClassicIcons alarm_minus = FontAwesomeClassicIcons.alarm_minus;

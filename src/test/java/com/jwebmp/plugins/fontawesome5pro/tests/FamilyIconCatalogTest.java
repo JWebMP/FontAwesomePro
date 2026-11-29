@@ -8,11 +8,9 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class FamilyIconCatalogTest
-{
+class FamilyIconCatalogTest {
     @Test
-    void vellumContainsOnlyItsCanonicalCatalog()
-    {
+    void vellumContainsOnlyItsCanonicalCatalog() {
         assertEquals(240, FontAwesomeVellumIcons.values().length);
         assertEquals(IconFamily.Vellum, FontAwesomeVellumIcons.house.getFamily());
         assertEquals(IconVariant.Solid, FontAwesomeVellumIcons.house.getVariant());
@@ -21,19 +19,18 @@ class FamilyIconCatalogTest
     }
 
     @Test
-    void rejectsUnavailableWeights()
-    {
-        assertThrows(IllegalArgumentException.class,
-                () -> FontAwesomeVellumIcons.house.requireVariant(IconVariant.Regular));
+    void rejectsUnavailableWeights() {
+        assertThrows(
+                IllegalArgumentException.class, () -> FontAwesomeVellumIcons.house.requireVariant(IconVariant.Regular));
         assertEquals(IconVariant.Thin, FontAwesomeSharpIcons.house.requireVariant(IconVariant.Thin));
         assertEquals(IconVariant.Semibold, FontAwesomeUtilityIcons.house.getVariant());
-        assertThrows(UnsupportedOperationException.class,
+        assertThrows(
+                UnsupportedOperationException.class,
                 () -> FontAwesomeVellumIcons.house.getSupportedVariants().add(IconVariant.Thin));
     }
 
     @Test
-    void namesAreSuitableForCssAngularAndSvgResolvers()
-    {
+    void namesAreSuitableForCssAngularAndSvgResolvers() {
         assertEquals("address-card", FontAwesomeVellumIcons.address_card.toAngularIconAttributeName());
         assertEquals("fa-address-card", FontAwesomeVellumIcons.address_card.toString());
         assertEquals("faAddressCard", FontAwesomeVellumIcons.address_card.toAngularIcon());
@@ -43,8 +40,7 @@ class FamilyIconCatalogTest
     }
 
     @Test
-    void legacyProEnumExposesNewNamesWithoutChangingOldConstants()
-    {
+    void legacyProEnumExposesNewNamesWithoutChangingOldConstants() {
         IFontAwesomeIcon added = FontAwesome5ProIcons.aeropress;
         assertSame(FontAwesomeClassicIcons.aeropress, added);
         assertEquals("fa-aeropress", added.toString());

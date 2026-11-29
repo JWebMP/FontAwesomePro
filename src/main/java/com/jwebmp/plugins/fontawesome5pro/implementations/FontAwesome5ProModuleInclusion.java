@@ -4,11 +4,9 @@ import com.guicedee.client.services.config.IGuiceScanModuleInclusions;
 
 import java.util.Set;
 
-public class FontAwesome5ProModuleInclusion implements IGuiceScanModuleInclusions<FontAwesome5ProModuleInclusion>
-{
+public class FontAwesome5ProModuleInclusion implements IGuiceScanModuleInclusions<FontAwesome5ProModuleInclusion> {
     @Override
-    public Set<String> includeModules()
-    {
+    public Set<String> includeModules() {
         return Set.of("com.jwebmp.plugins.fontawesome5pro");
     }
 }

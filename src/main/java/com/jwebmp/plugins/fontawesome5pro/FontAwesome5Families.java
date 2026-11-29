@@ -2,8 +2,7 @@ package com.jwebmp.plugins.fontawesome5pro;
 
 import com.jwebmp.plugins.fontawesome5.options.IFontAwesomeFamilies;
 
-public enum FontAwesome5Families implements IFontAwesomeFamilies<FontAwesome5Families>
-{
+public enum FontAwesome5Families implements IFontAwesomeFamilies<FontAwesome5Families> {
     // ──────────────────────────────────────────────────────────────
     // Pro families
     // Configure with FontAwesomePageConfigurator
@@ -103,27 +102,23 @@ public enum FontAwesome5Families implements IFontAwesomeFamilies<FontAwesome5Fam
     private String angularText;
     private String familyName;
 
-    FontAwesome5Families(String angularText, String familyName)
-    {
+    FontAwesome5Families(String angularText, String familyName) {
         this.angularText = angularText;
         this.familyName = familyName;
     }
 
     @Override
-    public String getAngularText()
-    {
+    public String getAngularText() {
         return angularText;
     }
 
     @Override
-    public String getFamilyName()
-    {
+    public String getFamilyName() {
         return familyName;
     }
 
     @Override
-    public String toString()
-    {
+    public String toString() {
         return familyName;
     }
 }
