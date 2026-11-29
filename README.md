@@ -224,7 +224,7 @@ FontAwesome5ProPageConfigurator.setProKey("YOUR_PRO_LICENSE_KEY");
 
 ### Technology Stack
 
-- **Backend**: Java 25 LTS, Maven, GuicedEE (IoC)
+- **Backend**: Java 25 LTS, Maven, Guiced (IoC)
 - **Frontend**: Angular 21, TypeScript, Font Awesome 6.7.2 Pro
 - **Integration**: JWebMP Page Configurators, ServiceLoader SPI
 - **Rendering**: SVG via angular-fontawesome or CSS Web Fonts
