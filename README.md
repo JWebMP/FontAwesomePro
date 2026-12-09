@@ -9,14 +9,14 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript)
 
 <!-- Tech icons row -->
-![Font Awesome Pro](https://img.shields.io/badge/Font%20Awesome%20Pro-6.7.2-528DD7?logo=fontawesome)
+![Font Awesome Pro](https://img.shields.io/badge/Font%20Awesome%20Pro-7.3.1-528DD7?logo=fontawesome)
 ![JWebMP](https://img.shields.io/badge/JWebMP-2.0-0A7)
 
 Font Awesome Pro icon integration for JWebMP with Angular 21. Extends the Font Awesome Free plugin with Pro-exclusive icon styles: Regular, Light, Duotone, and Thin.
 
-Built on [Font Awesome 6 Pro](https://fontawesome.com/) · [Angular FontAwesome](https://github.com/FortAwesome/angular-fontawesome) · [JWebMP Core](https://jwebmp.com/) · JPMS module `com.jwebmp.plugins.fontawesome5pro` · Java 25+
+Built on [Font Awesome 7 Pro](https://fontawesome.com/) · [Angular FontAwesome](https://github.com/FortAwesome/angular-fontawesome) · [JWebMP Core](https://jwebmp.com/) · JPMS module `com.jwebmp.plugins.fontawesome5pro` · Java 25+
 
-**Version: 6.7.2** — Font Awesome Pro integration with additional icon styles and 10,000+ premium icons.
+**Version: 7.3.1** — Font Awesome Pro integration with Pro and Pro+ icon families. A separate Font Awesome Pro licence is required.
 
 ## Family-specific icon catalogs (Font Awesome 7.3.1)
 
@@ -133,11 +133,11 @@ The plugin automatically includes Font Awesome Pro dependencies:
 ```json
 {
   "dependencies": {
-    "@fortawesome/pro-solid-svg-icons": "^6.7.2",
-    "@fortawesome/pro-regular-svg-icons": "^6.7.2",
-    "@fortawesome/pro-light-svg-icons": "^6.7.2",
-    "@fortawesome/pro-duotone-svg-icons": "^6.7.2",
-    "@fortawesome/pro-thin-svg-icons": "^6.7.2"
+    "@fortawesome/pro-solid-svg-icons": "^7.3.1",
+    "@fortawesome/pro-regular-svg-icons": "^7.3.1",
+    "@fortawesome/pro-light-svg-icons": "^7.3.1",
+    "@fortawesome/pro-duotone-svg-icons": "^7.3.1",
+    "@fortawesome/pro-thin-svg-icons": "^7.3.1"
   }
 }
 ```
@@ -225,7 +225,7 @@ FontAwesome5ProPageConfigurator.setProKey("YOUR_PRO_LICENSE_KEY");
 ### Technology Stack
 
 - **Backend**: Java 25 LTS, Maven, Guiced (IoC)
-- **Frontend**: Angular 21, TypeScript, Font Awesome 6.7.2 Pro
+- **Frontend**: Angular 21, TypeScript, Font Awesome 7.3.1 Pro
 - **Integration**: JWebMP Page Configurators, ServiceLoader SPI
 - **Rendering**: SVG via angular-fontawesome or CSS Web Fonts
 - **Module System**: JPMS with explicit dependencies
@@ -303,11 +303,11 @@ icon.spin()
 The plugin is automatically configured when present on the classpath:
 
 ```java
-@TsDependency(value = "@fortawesome/pro-solid-svg-icons", version = "^6.7.2")
-@TsDependency(value = "@fortawesome/pro-regular-svg-icons", version = "^6.7.2")
-@TsDependency(value = "@fortawesome/pro-light-svg-icons", version = "^6.7.2")
-@TsDependency(value = "@fortawesome/pro-duotone-svg-icons", version = "^6.7.2")
-@TsDependency(value = "@fortawesome/pro-thin-svg-icons", version = "^6.7.2")
+@TsDependency(value = "@fortawesome/pro-solid-svg-icons", version = "^7.3.1")
+@TsDependency(value = "@fortawesome/pro-regular-svg-icons", version = "^7.3.1")
+@TsDependency(value = "@fortawesome/pro-light-svg-icons", version = "^7.3.1")
+@TsDependency(value = "@fortawesome/pro-duotone-svg-icons", version = "^7.3.1")
+@TsDependency(value = "@fortawesome/pro-thin-svg-icons", version = "^7.3.1")
 public class FontAwesome5ProPageConfigurator implements IPageConfigurator {
     // Auto-loaded via ServiceLoader SPI
     // Registers Pro icon styles with Font Awesome base plugin
@@ -538,7 +538,7 @@ Contributions are welcome! Please follow these guidelines:
 
 | Aspect | Status |
 |--------|--------|
-| **Version** | 6.7.2 / 2.0.0-SNAPSHOT |
+| **Version** | 7.3.1 / 2.0.0-SNAPSHOT |
 | **Icons** | 10,000+ Pro |
 | **Java** | 25 LTS (required) |
 | **Build** | Passing |

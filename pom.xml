@@ -18,9 +18,9 @@
     <artifactId>font-awesome-pro</artifactId>
     <packaging>jar</packaging>
     <version>2.0.3-SNAPSHOT</version>
-    <name>Font Awesome 5 Pro</name>
+    <name>Font Awesome Pro</name>
     <url>https://github.com/JWebMP/FontAwesomePro</url>
-    <description>The JWebMP implementation for the Font Awesome 5 Icon Set / Pro</description>
+    <description>JWebMP wrapper for Font Awesome Pro and Pro+ 7.3.1: typed icon catalogs for 24 families, Kit script or per-family @fortawesome Pro npm packages, and the npmrc registry token configuration. Requires a Font Awesome Pro licence; the Pro packages are not redistributed</description>
     <dependencies>
 
         <dependency>

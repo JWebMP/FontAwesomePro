@@ -3,4 +3,16 @@ Copyright (c) JWebMP contributors
 
 This product is licensed under the Apache License, Version 2.0 (see LICENSE).
 
-This plugin declares no third-party npm library of its own.
+This plugin does not redistribute any Font Awesome Pro or Pro+ code or icons. When a family is
+enabled, the application build downloads the corresponding Font Awesome Pro npm packages
+(@fortawesome/pro-*-svg-icons, @fortawesome/sharp-*-svg-icons, @fortawesome/sharp-duotone-*-svg-icons and
+the Pro+ packages such as @fortawesome/chisel-regular-svg-icons) from https://npm.fontawesome.com/, or
+loads a Font Awesome Kit script, on the user's own account.
+
+  @fortawesome/pro-*, sharp-*, sharp-duotone-* and Pro+ family svg icon packages - Font Awesome
+  Pro licence (npm metadata: UNLICENSED) - https://fontawesome.com/license
+
+A SEPARATE Font Awesome Pro (or Pro+) licence and an npm registry token or Kit are REQUIRED to use
+these packages; without them the build cannot install them. The Apache License, Version 2.0 of this
+plugin covers only its own Java sources, not Font Awesome Pro. The free packages used by the
+font-awesome plugin remain under their own terms (see its NOTICE).

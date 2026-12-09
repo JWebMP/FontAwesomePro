@@ -161,6 +161,9 @@ public class FontAwesome5ProPageConfigurator implements IPageConfigurator<FontAw
      */
     private static boolean enableAllProVariants = false;
 
+    /**
+     * Creates the configurator; instantiated by the service loader.
+     */
     public FontAwesome5ProPageConfigurator() {
         // Nothing Needed
     }
@@ -267,6 +270,11 @@ public class FontAwesome5ProPageConfigurator implements IPageConfigurator<FontAw
 
     // ── Kit code ─────────────────────────────────────────────
 
+    /**
+     * Returns the Kit code.
+     *
+     * @return the Kit code, empty when package mode is used
+     */
     public static String getKitCode() {
         return kitCode;
     }
@@ -287,16 +295,34 @@ public class FontAwesome5ProPageConfigurator implements IPageConfigurator<FontAw
 
     // ── Pro key ──────────────────────────────────────────────
 
+    /**
+     * Returns the Font Awesome Pro token used to authenticate against the Font Awesome npm registry.
+     *
+     * @return the token, null when none is set
+     */
     public static String getProKey() {
         return proKey;
     }
 
+    /**
+     * Sets the Font Awesome Pro token. When set, the generated {@code .npmrc} points the {@code @fortawesome} scope at
+     * {@code https://npm.fontawesome.com/} with this token, which is required to install any Pro or Pro+ package. A Font
+     * Awesome Pro licence is needed; keep the token out of source control.
+     *
+     * @param proKey
+     * 	the Pro token, null or empty for none
+     */
     public static void setProKey(String proKey) {
         FontAwesome5ProPageConfigurator.proKey = proKey;
     }
 
     // ── Convenience ──────────────────────────────────────────
 
+    /**
+     * Returns whether every Pro weight package is added regardless of the family flags.
+     *
+     * @return true when all Pro variants are enabled
+     */
     public static boolean isEnableAllProVariants() {
         return enableAllProVariants;
     }
